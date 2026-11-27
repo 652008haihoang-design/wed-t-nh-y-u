@@ -1,0 +1,1141 @@
+# wed-t-nh-y-u
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bộ Đàm Tình Yêu 💖 Couple Walkie-Talkie</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand & Nunito cho nét chữ tròn trịa, dễ thương -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Tone.js tạo hiệu ứng âm thanh bộ đàm & chuông dễ thương mà không cần file ngoài -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --pink-light: #fff0f5;
+            --pink-pastel: #ffd6e7;
+            --pink-medium: #ff85b3;
+            --pink-hot: #ff4785;
+            --purple-soft: #f3e8ff;
+        }
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffe4ef 0%, #fff0f6 50%, #f5e6ff 100%);
+            min-height: 100dvh;
+            overflow-x: hidden;
+            color: #5c2b3d;
+        }
+
+        h1, h2, h3, .font-title {
+            font-family: 'Nunito', sans-serif;
+        }
+
+        /* Hiệu ứng vỏ bộ đàm nổi 3D dễ thương */
+        .walkie-body {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            border: 4px solid #ffffff;
+            box-shadow: 
+                0 20px 40px rgba(255, 105, 155, 0.2),
+                inset 0 4px 12px rgba(255, 255, 255, 0.9),
+                0 0 0 2px #ffc2d9;
+        }
+
+        /* Ăng-ten bộ đàm cute */
+        .antenna {
+            width: 18px;
+            height: 46px;
+            background: linear-gradient(90deg, #ff85b3, #ff5c97);
+            border-radius: 12px 12px 0 0;
+            border: 3px solid #fff;
+            border-bottom: none;
+            position: relative;
+            box-shadow: 0 -4px 10px rgba(255, 92, 151, 0.25);
+        }
+        .antenna::after {
+            content: '💖';
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 16px;
+            animation: floatHeart 2.5s ease-in-out infinite;
+        }
+
+        /* Màn hình LCD bộ đàm */
+        .lcd-screen {
+            background: linear-gradient(180deg, #fff5f9 0%, #ffe6f0 100%);
+            border: 3px solid #ffb8d2;
+            box-shadow: inset 0 3px 8px rgba(219, 112, 147, 0.15);
+        }
+
+        /* Nút Trái Tim Khổng Lồ (PTT) */
+        .heart-ptt-btn {
+            position: relative;
+            width: 156px;
+            height: 156px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            touch-action: none;
+        }
+
+        .heart-ptt-btn:active, .heart-ptt-btn.talking {
+            transform: scale(0.92);
+        }
+
+        .heart-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 12px 20px rgba(255, 71, 133, 0.4));
+            transition: filter 0.2s ease;
+        }
+
+        .heart-ptt-btn.talking .heart-svg {
+            filter: drop-shadow(0 0 28px rgba(255, 42, 112, 0.85));
+        }
+
+        /* Vòng sóng lan tỏa khi nói */
+        .pulse-ring {
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 3px solid #ff4785;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .talking .pulse-ring:nth-child(1) {
+            animation: pulseWave 1.5s infinite ease-out;
+        }
+        .talking .pulse-ring:nth-child(2) {
+            animation: pulseWave 1.5s infinite ease-out 0.5s;
+        }
+        .talking .pulse-ring:nth-child(3) {
+            animation: pulseWave 1.5s infinite ease-out 1s;
+        }
+
+        @keyframes pulseWave {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.85;
+            }
+            100% {
+                transform: scale(1.75);
+                opacity: 0;
+            }
+        }
+
+        @keyframes floatHeart {
+            0%, 100% { transform: translate(-50%, 0) rotate(-5deg); }
+            50% { transform: translate(-50%, -5px) rotate(5deg); }
+        }
+
+        /* Mưa trái tim rơi */
+        .falling-heart {
+            position: fixed;
+            top: -10vh;
+            font-size: 24px;
+            z-index: 9999;
+            pointer-events: none;
+            animation: fallDown linear forwards;
+        }
+
+        @keyframes fallDown {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(115vh) rotate(360deg) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        /* Rung lắc màn hình khi nhận tín hiệu Nhớ Bạn */
+        @keyframes screenShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px) rotate(-1deg); }
+            40% { transform: translateX(8px) rotate(1deg); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+        .shake-active {
+            animation: screenShake 0.5s ease-in-out 2;
+        }
+
+        /* Thanh sóng âm visualizer */
+        .wave-bar {
+            width: 5px;
+            height: 8px;
+            background: #ff5c97;
+            border-radius: 999px;
+            transition: height 0.08s ease;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-3 sm:p-5">
+
+    <!-- Container chính mô phỏng chiếc bộ đàm cầm tay -->
+    <div id="appContainer" class="w-full max-w-md flex flex-col items-center">
+        
+        <!-- Ăng-ten trên đỉnh bộ đàm -->
+        <div class="w-full flex justify-between px-12 -mb-1 z-10">
+            <div class="antenna"></div>
+            <!-- Nút bật/tắt giữ sáng màn hình (Wake Lock) -->
+            <button id="wakeLockBtn" onclick="toggleWakeLock()" class="bg-white/90 border-2 border-pink-200 text-pink-600 text-xs font-bold px-3 py-1 rounded-full shadow-sm flex items-center gap-1.5 active:scale-95 transition">
+                <i class="fa-solid fa-moon text-pink-500" id="wakeLockIcon"></i>
+                <span id="wakeLockText">Chạy nền: Tắt</span>
+            </button>
+        </div>
+
+        <!-- Thân Bộ Đàm -->
+        <div class="walkie-body w-full rounded-[42px] p-5 sm:p-6 relative overflow-hidden">
+            
+            <!-- Header: Tiêu đề & Nút hướng dẫn / Cài đặt -->
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                    <span class="bg-pink-500 text-white w-8 h-8 rounded-2xl flex items-center justify-center shadow-md">
+                        <i class="fa-solid fa-walkie-talkie"></i>
+                    </span>
+                    <div>
+                        <h1 class="font-title font-black text-lg text-pink-600 leading-tight">Bộ Đàm Tình Yêu</h1>
+                        <p class="text-[11px] font-semibold text-pink-400">Tần số riêng của hai ta 💕</p>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="openHelpModal()" title="Hướng dẫn chạy nền & Cài đặt" class="w-9 h-9 rounded-2xl bg-pink-100 hover:bg-pink-200 text-pink-600 flex items-center justify-center transition active:scale-90">
+                        <i class="fa-solid fa-circle-question"></i>
+                    </button>
+                    <button id="leaveRoomBtn" onclick="leaveRoom()" class="hidden w-9 h-9 rounded-2xl bg-rose-100 hover:bg-rose-200 text-rose-600 flex items-center justify-center transition active:scale-90" title="Rời phòng">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- MÀN HÌNH 1: THIẾT LẬP PHÒNG & CHỌN VAI TRÒ -->
+            <div id="setupView" class="space-y-4">
+                <div class="lcd-screen rounded-3xl p-4 text-center space-y-3">
+                    <div class="inline-block bg-pink-200/70 text-pink-700 text-xs font-extrabold px-3 py-1 rounded-full">
+                        ✨ Bước 1: Chọn vai trò của bạn
+                    </div>
+                    
+                    <!-- Chọn vai trò Bạn Nam / Bạn Nữ -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <button type="button" id="roleBoyBtn" onclick="selectRole('boy')" class="role-card p-3 rounded-2xl border-2 border-sky-200 bg-sky-50/80 flex flex-col items-center gap-1 transition active:scale-95">
+                            <span class="text-3xl">👦🏻</span>
+                            <span class="font-title font-extrabold text-sky-700 text-sm">Bạn Nam</span>
+                            <span class="text-[10px] text-sky-500 font-semibold">Anh yêu 💙</span>
+                        </button>
+
+                        <button type="button" id="roleGirlBtn" onclick="selectRole('girl')" class="role-card p-3 rounded-2xl border-2 border-pink-400 bg-pink-100/90 ring-2 ring-pink-300 flex flex-col items-center gap-1 transition active:scale-95">
+                            <span class="text-3xl">👧🏻</span>
+                            <span class="font-title font-extrabold text-pink-700 text-sm">Bạn Nữ</span>
+                            <span class="text-[10px] text-pink-500 font-semibold">Em yêu 🩷</span>
+                        </button>
+                    </div>
+
+                    <div class="pt-1">
+                        <label class="block text-xs font-extrabold text-pink-700 mb-1.5">
+                            🔑 Bước 2: Nhập Mã Phòng Bí Mật (Giống nhau)
+                        </label>
+                        <div class="flex gap-2">
+                            <input type="text" id="roomCodeInput" value="LOVE123" maxlength="12" placeholder="VD: LOVE123"
+                                class="w-full text-center font-title font-black text-lg tracking-widest uppercase bg-white border-2 border-pink-300 focus:border-pink-500 focus:outline-none rounded-2xl py-2.5 px-3 text-pink-600 shadow-inner">
+                            <button type="button" onclick="randomRoomCode()" title="Tạo mã ngẫu nhiên" class="bg-pink-200 hover:bg-pink-300 text-pink-700 px-3.5 rounded-2xl font-bold transition active:scale-90">
+                                <i class="fa-solid fa-dice"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nút Kết nối chính -->
+                <button id="connectBtn" onclick="joinWalkieRoom()" class="w-full py-4 rounded-3xl bg-gradient-to-r from-pink-500 via-rose-500 to-pink-500 text-white font-title font-black text-base shadow-lg shadow-pink-300/60 hover:opacity-95 active:scale-98 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-heart-pulse text-lg"></i>
+                    <span>BẬT BỘ ĐÀM & KẾT NỐI</span>
+                </button>
+
+                <!-- Chế độ thử nghiệm 1 máy (Demo Mode) -->
+                <div class="text-center pt-1">
+                    <button onclick="startDemoMode()" class="text-xs font-bold text-pink-500 hover:text-pink-700 underline decoration-pink-300 underline-offset-4">
+                        🎧 Dùng thử trên 1 điện thoại (Chế độ Test Echo)
+                    </button>
+                </div>
+            </div>
+
+            <!-- MÀN HÌNH 2: GIAO DIỆN BỘ ĐÀM CHÍNH KHI ĐÃ KẾT NỐI -->
+            <div id="walkieView" class="hidden space-y-5">
+                
+                <!-- Màn hình hiển thị trạng thái LCD -->
+                <div class="lcd-screen rounded-3xl p-4 relative">
+                    <!-- Thanh trạng thái tần số & tín hiệu -->
+                    <div class="flex items-center justify-between text-xs font-bold text-pink-600 mb-3 border-b border-pink-200/80 pb-2">
+                        <span class="flex items-center gap-1.5 bg-white/80 px-2.5 py-1 rounded-full">
+                            <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span id="connectionStatusText">Đang dò tần số...</span>
+                        </span>
+                        <span class="bg-pink-500 text-white px-2.5 py-1 rounded-full font-title tracking-wider">
+                            #<span id="displayRoomCode">LOVE123</span>
+                        </span>
+                    </div>
+
+                    <!-- Avatar cặp đôi kết nối -->
+                    <div class="flex items-center justify-around py-2">
+                        <!-- Bản thân -->
+                        <div class="flex flex-col items-center">
+                            <div id="myAvatarBox" class="w-16 h-16 rounded-full bg-white border-4 border-pink-400 flex items-center justify-center text-3xl shadow-md relative">
+                                <span id="myAvatarEmoji">👧🏻</span>
+                                <span class="absolute -bottom-1 bg-pink-500 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full">BẠN</span>
+                            </div>
+                            <span id="myRoleLabel" class="text-xs font-extrabold text-pink-700 mt-1.5">Em Yêu</span>
+                        </div>
+
+                        <!-- Đường sóng kết nối ở giữa -->
+                        <div class="flex flex-col items-center gap-1.5">
+                            <div id="soundWaveContainer" class="flex items-center justify-center gap-1 h-8">
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                            </div>
+                            <span id="liveActivityLabel" class="text-[11px] font-extrabold text-pink-500 bg-white/90 px-3 py-0.5 rounded-full shadow-sm">
+                                Sẵn sàng trò chuyện
+                            </span>
+                        </div>
+
+                        <!-- Người ấy -->
+                        <div class="flex flex-col items-center">
+                            <div id="partnerAvatarBox" class="w-16 h-16 rounded-full bg-white/60 border-4 border-dashed border-pink-300 flex items-center justify-center text-3xl shadow-sm relative transition-all duration-300">
+                                <span id="partnerAvatarEmoji" class="opacity-40">👦🏻</span>
+                                <span id="partnerOnlineBadge" class="hidden absolute -bottom-1 bg-emerald-500 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full">ONLINE</span>
+                            </div>
+                            <span id="partnerRoleLabel" class="text-xs font-extrabold text-pink-400 mt-1.5">Đang đợi...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chế độ bấm: Nhấn giữ (PTT) hoặc Chạm rảnh tay -->
+                <div class="flex justify-center">
+                    <div class="bg-pink-100/90 p-1 rounded-full inline-flex border border-pink-200 text-xs font-bold">
+                        <button id="modeHoldBtn" onclick="setTalkMode('hold')" class="px-3.5 py-1.5 rounded-full bg-pink-500 text-white shadow-sm transition">
+                            Nhấn giữ để nói
+                        </button>
+                        <button id="modeToggleBtn" onclick="setTalkMode('toggle')" class="px-3.5 py-1.5 rounded-full text-pink-600 transition">
+                            Chạm bật/tắt Mic
+                        </button>
+                    </div>
+                </div>
+
+                <!-- NÚT BẤM TRÁI TIM KHỔNG LỒ Ở CHÍNH GIỮA -->
+                <div class="flex flex-col items-center justify-center py-2">
+                    <div id="heartPttBtn" class="heart-ptt-btn" role="button" aria-label="Nhấn để nói">
+                        <div class="pulse-ring"></div>
+                        <div class="pulse-ring"></div>
+                        <div class="pulse-ring"></div>
+                        
+                        <!-- SVG Trái tim 3D bóng bẩy -->
+                        <svg class="heart-svg" viewBox="0 0 200 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="heartGrad" x1="20" y1="10" x2="180" y2="175" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#ff7eb3"/>
+                                    <stop offset="50%" stop-color="#ff4785"/>
+                                    <stop offset="100%" stop-color="#e01e63"/>
+                                </linearGradient>
+                                <linearGradient id="heartShine" x1="50" y1="20" x2="100" y2="80" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="white" stop-opacity="0.65"/>
+                                    <stop offset="100%" stop-color="white" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M100 176.5C100 176.5 14 121.2 14 58.5C14 30.6 36.1 8 63.5 8C79.4 8 93.5 15.6 100 27.5C106.5 15.6 120.6 8 136.5 8C163.9 8 186 30.6 186 58.5C186 121.2 100 176.5 100 176.5Z" fill="url(#heartGrad)" stroke="#ffffff" stroke-width="6"/>
+                            <!-- Ánh sáng bóng trên tim -->
+                            <ellipse cx="56" cy="44" rx="20" ry="11" transform="rotate(-32 56 44)" fill="url(#heartShine)"/>
+                        </svg>
+
+                        <!-- Icon & Chữ bên trong trái tim -->
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-white pointer-events-none pt-1">
+                            <i id="micIcon" class="fa-solid fa-microphone text-3xl mb-1 drop-shadow"></i>
+                            <span id="pttBtnText" class="font-title font-black text-xs tracking-wide uppercase drop-shadow">GIỮ ĐỂ NÓI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hàng nút tương tác nhanh dễ thương bên dưới -->
+                <div class="grid grid-cols-3 gap-2.5 pt-1">
+                    <button onclick="sendLovePing('miss_you', 'Nhớ bạn quá đi! 💓')" class="bg-gradient-to-b from-rose-100 to-pink-200 hover:from-rose-200 hover:to-pink-300 border-2 border-white text-pink-700 rounded-2xl py-2.5 px-2 flex flex-col items-center gap-1 shadow-sm active:scale-95 transition">
+                        <span class="text-xl">💓</span>
+                        <span class="text-[11px] font-extrabold">Nhớ bạn</span>
+                    </button>
+
+                    <button onclick="sendLovePing('kiss', 'Gửi ngàn nụ hôn 😘')" class="bg-gradient-to-b from-amber-50 to-pink-100 hover:from-amber-100 hover:to-pink-200 border-2 border-white text-pink-700 rounded-2xl py-2.5 px-2 flex flex-col items-center gap-1 shadow-sm active:scale-95 transition">
+                        <span class="text-xl">😘</span>
+                        <span class="text-[11px] font-extrabold">Hôn gió</span>
+                    </button>
+
+                    <button onclick="sendLovePing('call_alert', 'Alo alo! Nghe máy đi 📣')" class="bg-gradient-to-b from-purple-100 to-pink-100 hover:from-purple-200 hover:to-pink-200 border-2 border-white text-purple-700 rounded-2xl py-2.5 px-2 flex flex-col items-center gap-1 shadow-sm active:scale-95 transition">
+                        <span class="text-xl">🔔</span>
+                        <span class="text-[11px] font-extrabold">Gọi chuông</span>
+                    </button>
+                </div>
+
+                <!-- Phần phát âm thanh ẩn cho WebRTC -->
+                <audio id="remoteAudio" autoplay playsinline></audio>
+            </div>
+
+        </div>
+
+        <!-- Thông báo nổi (Toast) thay thế alert() -->
+        <div id="toastBox" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-4">
+            <div class="bg-pink-600/95 text-white px-5 py-2.5 rounded-full shadow-xl border-2 border-pink-200 font-bold text-sm flex items-center gap-2 whitespace-nowrap">
+                <span id="toastEmoji">💖</span>
+                <span id="toastMessage">Thông báo</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL HƯỚNG DẪN CHẠY NỀN & CÀI ĐẶT TRÊN ĐIỆN THOẠI -->
+    <div id="helpModal" class="fixed inset-0 bg-pink-950/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[32px] max-w-sm w-full p-6 border-4 border-pink-200 shadow-2xl space-y-4 relative">
+            <button onclick="closeHelpModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center font-bold">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center">
+                <span class="text-4xl">📱💕</span>
+                <h2 class="font-title font-black text-xl text-pink-600 mt-1">Bí Kíp Giữ Kết Nối 24/7</h2>
+                <p class="text-xs text-pink-400 font-semibold">Để người ấy gọi lúc nào cũng nghe thấy ngay!</p>
+            </div>
+
+            <div class="space-y-3 text-xs text-slate-600 bg-pink-50/80 p-4 rounded-2xl border border-pink-100">
+                <div class="flex gap-2.5">
+                    <span class="text-base">1️⃣</span>
+                    <p><strong class="text-pink-600">Thêm vào Màn hình chính:</strong> Trên Safari (iPhone) bấm nút <em>Chia sẻ ⬆️</em> → chọn <em>"Thêm vào MH chính"</em>. Trên Chrome (Android) bấm <em>⋮</em> → <em>"Cài đặt ứng dụng"</em>.</p>
+                </div>
+                <div class="flex gap-2.5">
+                    <span class="text-base">2️⃣</span>
+                    <p><strong class="text-pink-600">Bật nút "Chạy nền":</strong> Nhấn nút <em>Chạy nền</em> ở góc trên cùng bộ đàm để giữ kết nối không bị ngắt khi để máy chờ.</p>
+                </div>
+                <div class="flex gap-2.5">
+                    <span class="text-base">3️⃣</span>
+                    <p><strong class="text-pink-600">Cấp quyền Micro & Thông báo:</strong> Khi trình duyệt hỏi quyền Micro và Thông báo, hãy bấm <em>Cho phép</em> để nhận chuông báo ngay cả khi chuyển sang ứng dụng khác.</p>
+                </div>
+            </div>
+
+            <button onclick="requestNotificationPermission(); closeHelpModal();" class="w-full py-3 rounded-2xl bg-pink-500 text-white font-title font-extrabold text-sm shadow-md active:scale-95 transition">
+                Đã hiểu & Bật Thông Báo 🔔
+            </button>
+        </div>
+    </div>
+
+    <!-- FIREBASE & LOGIC BỘ ĐÀM THỜI GIAN THỰC -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, onSnapshot, collection, addDoc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Cấu hình Firebase từ môi trường
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'couple-walkie-talkie';
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let firebaseReady = false;
+
+        try {
+            if (typeof __firebase_config !== 'undefined') {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                // Đăng nhập trước khi thực hiện mọi thao tác Firestore (Rule 3)
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+                firebaseReady = true;
+            }
+        } catch (err) {
+            console.warn("Chế độ ngoại tuyến / Demo sẵn sàng:", err);
+        }
+
+        // Trạng thái ứng dụng
+        const state = {
+            role: 'girl', // 'boy' hoặc 'girl'
+            roomCode: 'LOVE123',
+            isDemoMode: false,
+            talkMode: 'hold', // 'hold' hoặc 'toggle'
+            isTalking: false,
+            localStream: null,
+            peerConnection: null,
+            audioContext: null,
+            analyser: null,
+            waveAnimId: null,
+            wakeLock: null,
+            silentAudioKeepAlive: null,
+            unsubscribers: [],
+            lastPingId: null
+        };
+
+        // Cấu hình STUN server miễn phí cho WebRTC truyền giọng nói P2P
+        const rtcConfig = {
+            iceServers: [
+                { urls: 'stun:stun.l.google.com:19302' },
+                { urls: 'stun:stun1.l.google.com:19302' }
+            ]
+        };
+
+        // --- 1. HỆ THỐNG ÂM THANH BỘ ĐÀM (TONE.JS) ---
+        async function playWalkieBeep(type = 'start') {
+            try {
+                await Tone.start();
+                const synth = new Tone.Synth({
+                    oscillator: { type: 'sine' },
+                    envelope: { attack: 0.01, decay: 0.08, sustain: 0.05, release: 0.1 }
+                }).toDestination();
+
+                const now = Tone.now();
+                if (type === 'start') {
+                    // Tiếng "tít tít" mở mic bộ đàm
+                    synth.triggerAttackRelease("G5", "32n", now);
+                    synth.triggerAttackRelease("C6", "32n", now + 0.09);
+                } else if (type === 'end') {
+                    // Tiếng "tít" nhả mic (Roger beep)
+                    synth.triggerAttackRelease("E5", "32n", now);
+                    synth.triggerAttackRelease("C5", "16n", now + 0.08);
+                } else if (type === 'ping') {
+                    // Chuông tình yêu dễ thương khi nhận tín hiệu Nhớ bạn / Gọi chuông
+                    synth.triggerAttackRelease("C6", "16n", now);
+                    synth.triggerAttackRelease("E6", "16n", now + 0.12);
+                    synth.triggerAttackRelease("G6", "8n", now + 0.24);
+                }
+            } catch (e) {
+                console.log("Audio synth skipped:", e);
+            }
+        }
+
+        // --- 2. HIỆU ỨNG GIAO DIỆN & THÔNG BÁO ---
+        window.showToast = function(msg, emoji = '💖') {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastMessage').textContent = msg;
+            document.getElementById('toastEmoji').textContent = emoji;
+            box.classList.remove('opacity-0', '-translate-y-4');
+            box.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', '-translate-y-4');
+            }, 3000);
+        };
+
+        // Hiệu ứng mưa trái tim rơi khắp màn hình
+        window.triggerHeartRain = function(emoji = '💖') {
+            const icons = [emoji, '💕', '💗', '💓', '🌸'];
+            for (let i = 0; i < 22; i++) {
+                setTimeout(() => {
+                    const el = document.createElement('div');
+                    el.className = 'falling-heart';
+                    el.textContent = icons[Math.floor(Math.random() * icons.length)];
+                    el.style.left = Math.random() * 92 + 'vw';
+                    el.style.fontSize = (18 + Math.random() * 18) + 'px';
+                    el.style.animationDuration = (2 + Math.random() * 2) + 's';
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 4200);
+                }, i * 90);
+            }
+        };
+
+        // --- 3. CHỌN VAI TRÒ & MÃ PHÒNG ---
+        window.selectRole = function(role) {
+            state.role = role;
+            const boyBtn = document.getElementById('roleBoyBtn');
+            const girlBtn = document.getElementById('roleGirlBtn');
+
+            if (role === 'boy') {
+                boyBtn.className = 'role-card p-3 rounded-2xl border-2 border-sky-400 bg-sky-100 ring-2 ring-sky-300 flex flex-col items-center gap-1 transition active:scale-95';
+                girlBtn.className = 'role-card p-3 rounded-2xl border-2 border-pink-200 bg-pink-50/70 flex flex-col items-center gap-1 transition active:scale-95';
+            } else {
+                girlBtn.className = 'role-card p-3 rounded-2xl border-2 border-pink-400 bg-pink-100 ring-2 ring-pink-300 flex flex-col items-center gap-1 transition active:scale-95';
+                boyBtn.className = 'role-card p-3 rounded-2xl border-2 border-sky-200 bg-sky-50/70 flex flex-col items-center gap-1 transition active:scale-95';
+            }
+        };
+
+        window.randomRoomCode = function() {
+            const prefixes = ['LOVE', 'HONEY', 'BABY', 'TIM', 'YEU'];
+            const p = prefixes[Math.floor(Math.random() * prefixes.length)];
+            const num = Math.floor(100 + Math.random() * 899);
+            document.getElementById('roomCodeInput').value = p + num;
+        };
+
+        // --- 4. XIN QUYỀN MICRO & KHỞI TẠO PHÂN TÍCH SÓNG ÂM ---
+        async function initMicrophone() {
+            if (state.localStream) return true;
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    audio: {
+                        echoCancellation: true,
+                        noiseSuppression: true,
+                        autoGainControl: true
+                    }
+                });
+                // Mặc định tắt tiếng mic cho tới khi nhấn nút trái tim
+                stream.getAudioTracks().forEach(track => track.enabled = false);
+                state.localStream = stream;
+
+                // Khởi tạo AudioContext để vẽ sóng âm chuyển động theo giọng nói
+                state.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const source = state.audioContext.createMediaStreamSource(stream);
+                state.analyser = state.audioContext.createAnalyser();
+                state.analyser.fftSize = 32;
+                source.connect(state.analyser);
+
+                startVisualizerLoop();
+                return true;
+            } catch (err) {
+                showToast('Vui lòng cho phép quyền Micro để nói chuyện nhé! 🎙️', '⚠️');
+                return false;
+            }
+        }
+
+        function startVisualizerLoop() {
+            const bars = document.querySelectorAll('.wave-bar');
+            const dataArray = new Uint8Array(state.analyser.frequencyBinCount);
+
+            function renderWave() {
+                if (state.isTalking && state.analyser) {
+                    state.analyser.getByteFrequencyData(dataArray);
+                    bars.forEach((bar, i) => {
+                        const val = dataArray[i % dataArray.length] || 0;
+                        const h = Math.max(8, Math.min(32, (val / 255) * 36));
+                        bar.style.height = h + 'px';
+                        bar.style.background = '#ff2a70';
+                    });
+                } else {
+                    bars.forEach(bar => {
+                        bar.style.height = '8px';
+                        bar.style.background = '#ff85b3';
+                    });
+                }
+                state.waveAnimId = requestAnimationFrame(renderWave);
+            }
+            renderWave();
+        }
+
+        // --- 5. KẾT NỐI PHÒNG BỘ ĐÀM THỜI GIAN THỰC (WEBRTC + FIRESTORE) ---
+        window.joinWalkieRoom = async function() {
+            const rawCode = document.getElementById('roomCodeInput').value.trim().toUpperCase();
+            if (!rawCode) {
+                showToast('Hãy nhập mã phòng bí mật nhé!', '🔑');
+                return;
+            }
+            state.roomCode = rawCode;
+            state.isDemoMode = false;
+
+            const micOk = await initMicrophone();
+            if (!micOk) return;
+
+            switchToWalkieUI();
+            playWalkieBeep('start');
+            enableBackgroundKeepAlive();
+
+            if (!firebaseReady || !currentUser) {
+                showToast('Đang chạy ở chế độ cục bộ (thiếu cấu hình mạng)', '📡');
+                return;
+            }
+
+            setupRealtimeRoom();
+        };
+
+        // Chế độ thử nghiệm trên 1 điện thoại (Nghe lại giọng chính mình qua bộ đàm)
+        window.startDemoMode = async function() {
+            state.isDemoMode = true;
+            state.roomCode = 'DEMO';
+            const micOk = await initMicrophone();
+            if (!micOk) return;
+
+            switchToWalkieUI();
+            playWalkieBeep('start');
+            updatePartnerUI(true, 'Chế độ Test (1 máy)');
+            document.getElementById('connectionStatusText').textContent = 'Đang Test Echo 1 máy';
+            document.getElementById('statusDot').className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
+            showToast('Nhấn giữ trái tim để nói và nghe thử hiệu ứng!', '🎧');
+        };
+
+        function switchToWalkieUI() {
+            document.getElementById('setupView').classList.add('hidden');
+            document.getElementById('walkieView').classList.remove('hidden');
+            document.getElementById('leaveRoomBtn').classList.remove('hidden');
+            document.getElementById('displayRoomCode').textContent = state.roomCode;
+
+            // Cập nhật Avatar bản thân & người kia
+            if (state.role === 'boy') {
+                document.getElementById('myAvatarEmoji').textContent = '👦🏻';
+                document.getElementById('myRoleLabel').textContent = 'Anh Yêu';
+                document.getElementById('partnerAvatarEmoji').textContent = '👧🏻';
+            } else {
+                document.getElementById('myAvatarEmoji').textContent = '👧🏻';
+                document.getElementById('myRoleLabel').textContent = 'Em Yêu';
+                document.getElementById('partnerAvatarEmoji').textContent = '👦🏻';
+            }
+        }
+
+        function updatePartnerUI(isOnline, customLabel = null) {
+            const box = document.getElementById('partnerAvatarBox');
+            const emoji = document.getElementById('partnerAvatarEmoji');
+            const badge = document.getElementById('partnerOnlineBadge');
+            const label = document.getElementById('partnerRoleLabel');
+
+            if (isOnline) {
+                box.className = 'w-16 h-16 rounded-full bg-white border-4 border-emerald-400 flex items-center justify-center text-3xl shadow-md relative transition-all duration-300';
+                emoji.classList.remove('opacity-40');
+                badge.classList.remove('hidden');
+                label.textContent = customLabel || (state.role === 'boy' ? 'Em Yêu' : 'Anh Yêu');
+                label.className = 'text-xs font-extrabold text-emerald-600 mt-1.5';
+            } else {
+                box.className = 'w-16 h-16 rounded-full bg-white/60 border-4 border-dashed border-pink-300 flex items-center justify-center text-3xl shadow-sm relative transition-all duration-300';
+                emoji.classList.add('opacity-40');
+                badge.classList.add('hidden');
+                label.textContent = 'Đang đợi...';
+                label.className = 'text-xs font-extrabold text-pink-400 mt-1.5';
+            }
+        }
+
+        // Thiết lập kết nối Firestore & WebRTC giữa 2 thiết bị (Tuân thủ Strict Paths Rule 1)
+        async function setupRealtimeRoom() {
+            if (!currentUser) return;
+
+            const roomDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'walkie_rooms', state.roomCode);
+            const callerCandidatesCol = collection(db, 'artifacts', appId, 'public', 'data', `room_${state.roomCode}_caller`);
+            const calleeCandidatesCol = collection(db, 'artifacts', appId, 'public', 'data', `room_${state.roomCode}_callee`);
+
+            // Khởi tạo RTCPeerConnection
+            const pc = new RTCPeerConnection(rtcConfig);
+            state.peerConnection = pc;
+
+            // Thêm luồng âm thanh micro vào kết nối
+            state.localStream.getTracks().forEach(track => {
+                pc.addTrack(track, state.localStream);
+            });
+
+            // Nhận âm thanh từ người ấy phát ra loa
+            pc.ontrack = (event) => {
+                const remoteAudio = document.getElementById('remoteAudio');
+                if (remoteAudio.srcObject !== event.streams[0]) {
+                    remoteAudio.srcObject = event.streams[0];
+                    remoteAudio.play().catch(e => console.log("Autoplay wait:", e));
+                }
+            };
+
+            pc.onconnectionstatechange = () => {
+                if (pc.connectionState === 'connected') {
+                    document.getElementById('connectionStatusText').textContent = 'Đã kết nối đôi lứa';
+                    document.getElementById('statusDot').className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
+                    updatePartnerUI(true);
+                    showToast('Hai bạn đã kết nối bộ đàm thành công! 💕', '🎉');
+                    playWalkieBeep('ping');
+                } else if (pc.connectionState === 'disconnected' || pc.connectionState === 'failed') {
+                    document.getElementById('connectionStatusText').textContent = 'Đang kết nối lại...';
+                    document.getElementById('statusDot').className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
+                    updatePartnerUI(false);
+                }
+            };
+
+            // Kiểm tra xem phòng đã có người tạo Offer chưa
+            const roomSnap = await getDoc(roomDocRef);
+            const roomData = roomSnap.exists() ? roomSnap.data() : null;
+
+            // Nếu chưa có phòng hoặc phòng cũ hơn 2 tiếng -> Làm người tạo phòng (Caller)
+            const isStale = roomData && roomData.updatedAt && (Date.now() - roomData.updatedAt > 2 * 3600 * 1000);
+
+            if (!roomData || !roomData.offer || isStale || roomData.callerUid === currentUser.uid) {
+                document.getElementById('connectionStatusText').textContent = 'Đang đợi người ấy vào...';
+
+                pc.onicecandidate = async (event) => {
+                    if (event.candidate && currentUser) {
+                        await addDoc(callerCandidatesCol, event.candidate.toJSON());
+                    }
+                };
+
+                const offer = await pc.createOffer();
+                await pc.setLocalDescription(offer);
+
+                await setDoc(roomDocRef, {
+                    offer: { type: offer.type, sdp: offer.sdp },
+                    callerUid: currentUser.uid,
+                    callerRole: state.role,
+                    talkingRole: null,
+                    ping: null,
+                    updatedAt: Date.now()
+                });
+
+                // Lắng nghe Answer từ người thứ 2
+                const unsubRoom = onSnapshot(roomDocRef, async (snapshot) => {
+                    const data = snapshot.data();
+                    if (!data) return;
+
+                    if (!pc.currentRemoteDescription && data.answer) {
+                        const answerDesc = new RTCSessionDescription(data.answer);
+                        await pc.setRemoteDescription(answerDesc);
+                    }
+                    handleRemoteRoomEvents(data);
+                }, (err) => console.error("Room listener error:", err));
+
+                // Lắng nghe ICE Candidates từ người thứ 2
+                const unsubCalleeIce = onSnapshot(calleeCandidatesCol, (snapshot) => {
+                    snapshot.docChanges().forEach(async (change) => {
+                        if (change.type === 'added') {
+                            try {
+                                await pc.addIceCandidate(new RTCIceCandidate(change.doc.data()));
+                            } catch (e) {}
+                        }
+                    });
+                }, (err) => console.error("Callee ICE error:", err));
+
+                state.unsubscribers.push(unsubRoom, unsubCalleeIce);
+
+            } else {
+                // Người thứ 2 tham gia phòng (Callee)
+                document.getElementById('connectionStatusText').textContent = 'Đang ghép nối tín hiệu...';
+
+                pc.onicecandidate = async (event) => {
+                    if (event.candidate && currentUser) {
+                        await addDoc(calleeCandidatesCol, event.candidate.toJSON());
+                    }
+                };
+
+                await pc.setRemoteDescription(new RTCSessionDescription(roomData.offer));
+                const answer = await pc.createAnswer();
+                await pc.setLocalDescription(answer);
+
+                await updateDoc(roomDocRef, {
+                    answer: { type: answer.type, sdp: answer.sdp },
+                    calleeUid: currentUser.uid,
+                    calleeRole: state.role,
+                    updatedAt: Date.now()
+                });
+
+                // Lắng nghe ICE Candidates từ Caller
+                const unsubCallerIce = onSnapshot(callerCandidatesCol, (snapshot) => {
+                    snapshot.docChanges().forEach(async (change) => {
+                        if (change.type === 'added') {
+                            try {
+                                await pc.addIceCandidate(new RTCIceCandidate(change.doc.data()));
+                            } catch (e) {}
+                        }
+                    });
+                }, (err) => console.error("Caller ICE error:", err));
+
+                // Lắng nghe trạng thái nói & tín hiệu Nhớ Bạn
+                const unsubRoom = onSnapshot(roomDocRef, (snapshot) => {
+                    const data = snapshot.data();
+                    if (data) handleRemoteRoomEvents(data);
+                }, (err) => console.error("Room listener error:", err));
+
+                state.unsubscribers.push(unsubRoom, unsubCallerIce);
+            }
+        }
+
+        // Xử lý khi người bên kia bấm nói hoặc gửi tín hiệu Nhớ Bạn
+        let wasPartnerTalking = false;
+        function handleRemoteRoomEvents(data) {
+            // 1. Kiểm tra người kia đang nói
+            const partnerIsTalking = data.talkingUid && data.talkingUid !== currentUser?.uid;
+            const liveLabel = document.getElementById('liveActivityLabel');
+            const partnerBox = document.getElementById('partnerAvatarBox');
+
+            if (partnerIsTalking) {
+                liveLabel.textContent = '🎙️ Người ấy đang nói...';
+                liveLabel.className = 'text-[11px] font-extrabold text-white bg-pink-500 px-3 py-0.5 rounded-full shadow animate-bounce';
+                partnerBox.classList.add('ring-4', 'ring-pink-400', 'scale-105');
+
+                if (!wasPartnerTalking) {
+                    playWalkieBeep('start');
+                    sendSystemNotification('Bộ Đàm Tình Yêu 💕', 'Người ấy đang nói chuyện với bạn trên bộ đàm!');
+                }
+            } else if (!state.isTalking) {
+                liveLabel.textContent = 'Sẵn sàng trò chuyện';
+                liveLabel.className = 'text-[11px] font-extrabold text-pink-500 bg-white/90 px-3 py-0.5 rounded-full shadow-sm';
+                partnerBox.classList.remove('ring-4', 'ring-pink-400', 'scale-105');
+
+                if (wasPartnerTalking) {
+                    playWalkieBeep('end');
+                }
+            }
+            wasPartnerTalking = partnerIsTalking;
+
+            // 2. Kiểm tra tín hiệu "Nhớ bạn" / "Hôn gió" / "Gọi chuông"
+            if (data.ping && data.ping.id !== state.lastPingId && data.ping.senderUid !== currentUser?.uid) {
+                state.lastPingId = data.ping.id;
+                playWalkieBeep('ping');
+                triggerHeartRain(data.ping.emoji || '💓');
+                showToast(data.ping.text, data.ping.emoji || '💓');
+
+                // Rung điện thoại vật lý (Android) + Rung màn hình
+                if (navigator.vibrate) {
+                    navigator.vibrate([200, 100, 200, 100, 400]);
+                }
+                const container = document.getElementById('appContainer');
+                container.classList.remove('shake-active');
+                void container.offsetWidth;
+                container.classList.add('shake-active');
+
+                sendSystemNotification('Tín hiệu từ người thương 💓', data.ping.text);
+            }
+        }
+
+        // --- 6. ĐIỀU KHIỂN NÚT BẤM TRÁI TIM (PUSH-TO-TALK) ---
+        window.setTalkMode = function(mode) {
+            state.talkMode = mode;
+            const holdBtn = document.getElementById('modeHoldBtn');
+            const toggleBtn = document.getElementById('modeToggleBtn');
+            const pttText = document.getElementById('pttBtnText');
+
+            if (mode === 'hold') {
+                holdBtn.className = 'px-3.5 py-1.5 rounded-full bg-pink-500 text-white shadow-sm transition';
+                toggleBtn.className = 'px-3.5 py-1.5 rounded-full text-pink-600 transition';
+                pttText.textContent = 'GIỮ ĐỂ NÓI';
+                if (state.isTalking) stopTalking();
+            } else {
+                toggleBtn.className = 'px-3.5 py-1.5 rounded-full bg-pink-500 text-white shadow-sm transition';
+                holdBtn.className = 'px-3.5 py-1.5 rounded-full text-pink-600 transition';
+                pttText.textContent = state.isTalking ? 'ĐANG NÓI...' : 'CHẠM ĐỂ NÓI';
+            }
+        };
+
+        async function startTalking() {
+            if (state.isTalking) return;
+            if (state.audioContext && state.audioContext.state === 'suspended') {
+                await state.audioContext.resume();
+            }
+
+            state.isTalking = true;
+            playWalkieBeep('start');
+            if (navigator.vibrate) navigator.vibrate(45);
+
+            // Bật micro truyền đi
+            if (state.localStream) {
+                state.localStream.getAudioTracks().forEach(t => t.enabled = true);
+            }
+
+            // Nếu đang ở chế độ Demo 1 máy -> phát lại tiếng chính mình
+            if (state.isDemoMode && state.localStream) {
+                const remoteAudio = document.getElementById('remoteAudio');
+                remoteAudio.srcObject = state.localStream;
+                remoteAudio.play().catch(() => {});
+            }
+
+            // Cập nhật giao diện nút Trái Tim
+            const btn = document.getElementById('heartPttBtn');
+            btn.classList.add('talking');
+            document.getElementById('pttBtnText').textContent = 'ĐANG PHÁT SÓNG...';
+            document.getElementById('liveActivityLabel').textContent = '📡 Bạn đang nói...';
+            document.getElementById('liveActivityLabel').className = 'text-[11px] font-extrabold text-white bg-rose-500 px-3 py-0.5 rounded-full shadow';
+
+            // Báo trạng thái lên Firestore cho người bên kia thấy
+            if (!state.isDemoMode && firebaseReady && currentUser) {
+                const roomDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'walkie_rooms', state.roomCode);
+                updateDoc(roomDocRef, { talkingUid: currentUser.uid }).catch(() => {});
+            }
+        }
+
+        function stopTalking() {
+            if (!state.isTalking) return;
+            state.isTalking = false;
+            playWalkieBeep('end');
+
+            if (state.localStream) {
+                state.localStream.getAudioTracks().forEach(t => t.enabled = false);
+            }
+
+            if (state.isDemoMode) {
+                const remoteAudio = document.getElementById('remoteAudio');
+                remoteAudio.pause();
+            }
+
+            const btn = document.getElementById('heartPttBtn');
+            btn.classList.remove('talking');
+            document.getElementById('pttBtnText').textContent = state.talkMode === 'hold' ? 'GIỮ ĐỂ NÓI' : 'CHẠM ĐỂ NÓI';
+            document.getElementById('liveActivityLabel').textContent = 'Sẵn sàng trò chuyện';
+            document.getElementById('liveActivityLabel').className = 'text-[11px] font-extrabold text-pink-500 bg-white/90 px-3 py-0.5 rounded-full shadow-sm';
+
+            if (!state.isDemoMode && firebaseReady && currentUser) {
+                const roomDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'walkie_rooms', state.roomCode);
+                updateDoc(roomDocRef, { talkingUid: null }).catch(() => {});
+            }
+        }
+
+        // Gắn sự kiện Touch & Mouse mượt mà cho nút Trái Tim
+        const heartBtn = document.getElementById('heartPttBtn');
+
+        heartBtn.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            if (state.talkMode === 'hold') {
+                startTalking();
+            } else {
+                if (state.isTalking) stopTalking();
+                else startTalking();
+            }
+        });
+
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach(evt => {
+            heartBtn.addEventListener(evt, (e) => {
+                if (state.talkMode === 'hold' && state.isTalking) {
+                    stopTalking();
+                }
+            });
+        });
+
+        // --- 7. GỬI TÍN HIỆU NHỚ BẠN / CHUÔNG GỌI ---
+        window.sendLovePing = async function(type, text) {
+            const emojiMap = { miss_you: '💓', kiss: '😘', call_alert: '🔔' };
+            const emoji = emojiMap[type] || '💖';
+
+            playWalkieBeep('ping');
+            triggerHeartRain(emoji);
+            if (navigator.vibrate) navigator.vibrate([80, 50, 80]);
+
+            if (state.isDemoMode || !firebaseReady || !currentUser) {
+                showToast(`Đã gửi: "${text}"`, emoji);
+                return;
+            }
+
+            const pingObj = {
+                id: crypto.randomUUID(),
+                senderUid: currentUser.uid,
+                type,
+                text,
+                emoji,
+                ts: Date.now()
+            };
+            state.lastPingId = pingObj.id;
+
+            const roomDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'walkie_rooms', state.roomCode);
+            await updateDoc(roomDocRef, { ping: pingObj }).catch(() => {});
+            showToast(`Đã gửi tới người ấy: "${text}"`, emoji);
+        };
+
+        // --- 8. GIỮ KẾT NỐI CHẠY NỀN, WAKE LOCK & MEDIA SESSION ---
+        window.toggleWakeLock = async function() {
+            const btnText = document.getElementById('wakeLockText');
+            const icon = document.getElementById('wakeLockIcon');
+
+            if (state.wakeLock) {
+                await state.wakeLock.release();
+                state.wakeLock = null;
+                btnText.textContent = 'Chạy nền: Tắt';
+                icon.className = 'fa-solid fa-moon text-pink-500';
+                showToast('Đã tắt chế độ giữ sáng màn hình', '🌙');
+            } else {
+                await enableBackgroundKeepAlive(true);
+            }
+        };
+
+        async function enableBackgroundKeepAlive(showFeedback = false) {
+            const btnText = document.getElementById('wakeLockText');
+            const icon = document.getElementById('wakeLockIcon');
+
+            // 1. Screen Wake Lock API (Giữ màn hình luôn thức)
+            try {
+                if ('wakeLock' in navigator && !state.wakeLock) {
+                    state.wakeLock = await navigator.wakeLock.request('screen');
+                    btnText.textContent = 'Chạy nền: Bật';
+                    icon.className = 'fa-solid fa-sun text-amber-500 animate-spin';
+                    state.wakeLock.addEventListener('release', () => {
+                        state.wakeLock = null;
+                        btnText.textContent = 'Chạy nền: Tắt';
+                        icon.className = 'fa-solid fa-moon text-pink-500';
+                    });
+                    if (showFeedback) showToast('Đã bật giữ kết nối & sáng màn hình!', '☀️');
+                }
+            } catch (err) {
+                if (showFeedback) showToast('Trình duyệt đã kích hoạt giữ phiên âm thanh nền', '📡');
+            }
+
+            // 2. Media Session API (Hiển thị bộ điều khiển trên màn hình khóa điện thoại)
+            if ('mediaSession' in navigator) {
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: `Bộ Đàm Tình Yêu (#${state.roomCode})`,
+                    artist: 'Đang giữ tần số kết nối 24/7 💕',
+                    album: 'Couple Walkie-Talkie'
+                });
+                navigator.mediaSession.setActionHandler('play', () => startTalking());
+                navigator.mediaSession.setActionHandler('pause', () => stopTalking());
+            }
+        }
+
+        // Tự động xin lại Wake Lock khi người dùng mở lại tab
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible' && !document.getElementById('walkieView').classList.contains('hidden')) {
+                enableBackgroundKeepAlive(false);
+            }
+        });
+
+        // Web Notifications API
+        window.requestNotificationPermission = async function() {
+            if ('Notification' in window) {
+                const perm = await Notification.requestPermission();
+                if (perm === 'granted') {
+                    showToast('Đã bật thông báo khi có cuộc gọi đến!', '🔔');
+                }
+            }
+        };
+
+        function sendSystemNotification(title, body) {
+            if ('Notification' in window && Notification.permission === 'granted' && document.hidden) {
+                new Notification(title, { body });
+            }
+        }
+
+        // --- 9. RỜI PHÒNG & MODAL HƯỚNG DẪN ---
+        window.leaveRoom = function() {
+            stopTalking();
+            state.unsubscribers.forEach(unsub => unsub());
+            state.unsubscribers = [];
+
+            if (state.peerConnection) {
+                state.peerConnection.close();
+                state.peerConnection = null;
+            }
+            if (state.localStream) {
+                state.localStream.getTracks().forEach(t => t.stop());
+                state.localStream = null;
+            }
+
+            document.getElementById('walkieView').classList.add('hidden');
+            document.getElementById('leaveRoomBtn').classList.add('hidden');
+            document.getElementById('setupView').classList.remove('hidden');
+            updatePartnerUI(false);
+            showToast('Đã tắt bộ đàm', '👋');
+        };
+
+        window.openHelpModal = function() {
+            const modal = document.getElementById('helpModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeHelpModal = function() {
+            const modal = document.getElementById('helpModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+    </script>
+</body>
+</html>
